@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thêm Đơn Thuốc Mới</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+
+<h2>Tạo Đơn Thuốc</h2>
+
+<div th:if="${errorMessage}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+<form th:action="@{/prescriptions/save}" th:object="${prescription}" method="POST">
+    <div class="mb-3">
+        <label>Mã Bệnh Nhân:</label>
+        <input type="text" th:field="*{patientCode}" class="form-control" required/>
+    </div>
+
+    <h4>Chi tiết thuốc</h4>
+    <table class="table table-bordered">
+        <thead>
+        <tr>
+            <th>Tên Thuốc (ID)</th>
+            <th>Số lượng</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="detail, stat : *{details}">
+            <td>
+                <input type="number" th:field="*{details[__${stat.index}__].medicine.id}" class="form-control" placeholder="ID Thuốc" required/>
+            </td>
+            <td>
+                <input type="number" th:field="*{details[__${stat.index}__].quantity}" class="form-control" placeholder="Nhập số lượng" required/>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-success">Lưu Đơn Thuốc</button>
+    <a href="/prescriptions" class="btn btn-secondary">Quay lại</a>
+</form>
+
+</body>
+</html>
